@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Untuk Laura 💖</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #1a0033, #330033, #1a0033);
+      color: white;
+      text-align: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    /* Lyrics display */
+    .lyrics-container {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 182, 193, 0.5);
+      padding: 15px;
+      border-radius: 15px;
+      max-width: 280px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 182, 193, 0.7);
+      box-shadow: 0 0 15px rgba(255,182,193,0.5);
+    }
+    
+    .lyrics-title {
+      color: #fff;
+      font-weight: bold;
+      margin-bottom: 8px;
+      text-align: center;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    .lyrics-text {
+      color: #fff;
+      text-align: left;
+      white-space: pre-line;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    
+    .lyric-line {
+      opacity: 0.3;
+      transition: all 0.8s ease;
+      margin: 2px 0;
+      transform: translateX(-10px);
+    }
+    
+    .lyric-line.active {
+      opacity: 1;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.8);
+      transform: translateX(0) scale(1.02);
+      font-weight: bold;
+    }
+    
+    .lyric-line.current {
+      animation: currentLine 0.5s ease-in-out;
+      background: rgba(255,255,255,0.1);
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+    
+    @keyframes currentLine {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1.02); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .bg-photo {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15;
+      z-index: -1;
+    }
+    .container, .intro {
+      padding: 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Foto utama (tidak berbentuk love) */
+    .photo-frame {
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(45deg, #ff6b8b, #ffb3c6);
+      padding: 8px;
+      box-shadow: 0 0 40px rgba(255,107,139,0.8);
+      margin-bottom: 1rem;
+      border: 3px solid white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 20px;
+    }
+    .photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+    .text-box {
+      background: rgba(255, 182, 193, 0.5);
+      border-radius: 15px;
+      padding: 20px;
+      max-width: 500px;
+      box-shadow: 0 0 15px rgba(255,182,193,0.5);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      text-align: left;
+      white-space: pre-line;
+      border: 2px solid rgba(255, 182, 193, 0.7);
+      min-height: 250px;
+      overflow: hidden;
+    }
+    .typing-text::after { content: "|"; animation: blink 1s infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    .btn {
+      background: linear-gradient(45deg, #ff6b8b, #ff8fab);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 0 25px rgba(255,107,139,0.7);
+      text-decoration: none;
+      transition: all 0.3s;
+      margin-top: 1rem;
+    }
+    .btn:hover { transform: scale(1.05); box-shadow: 0 0 35px rgba(255,107,139,0.9); }
+
+    /* Formasi love - ONLY PHOTO SIZE CHANGED TO 240px */
+    .love-formation {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .love-row {
+      display: flex;
+      justify-content: center;
+      gap: 15px; /* Maintain original gap */
+      margin: 8px 0; /* Maintain original margin */
+    }
+    .love-photo {
+      width: 240px; /* Changed from 120px to 240px (2x size) */
+      height: 240px; /* Changed from 120px to 240px (2x size) */
+      object-fit: cover;
+      border: 3px solid white;
+      box-shadow: 0 0 20px rgba(255,107,139,0.7);
+      clip-path: path("M 80 140 C 40 110, 0 70, 40 30 C 70 0, 100 20, 100 50 C 100 20, 130 0, 160 30 C 200 70, 160 110, 120 140 Z");
+      animation: float 3s ease-in-out infinite, fadeSlide 2s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateX(-30px); }
+      50% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 0; transform: translateX(30px); }
+    }
+    .welcome-title {
+      font-size: 1.8rem;
+      margin: 5px 0;
+      color: #ffb3c6;
+      text-shadow: 0 0 10px rgba(255,107,139,0.8);
+    }
+    .main-container { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="intro" id="intro">
+    <img src="https://raw.githubusercontent.com/fixx12/ya/71902a352eccbc2e0128a1fa6641d0ee651539f3/My%20Invitation.jpeg" style="width: 80%; max-width: 400px; border-radius: 15px; box-shadow: 0 0 25px rgba(255,255,255,0.3);">
+    <button class="btn" onclick="startSurprise()">Click to Play 🎶</button>
+  </div>
+
+  <div class="container" id="main" style="display: none;">
+    <!-- Lyrics Display -->
+    <div class="lyrics-container" id="lyrics">
+      <div class="lyrics-title">♪ Now Playing ♪</div>
+      <div class="lyrics-text" id="lyricsContainer">
+      </div>
+    </div>
+
+    <div class="bg-photo" style="background-image: url('https://i.imgur.com/03wkk90.jpeg');"></div>
+    <div class="main-container">
+
+      <!-- Foto Love - Updated with new links (raw format) -->
+      <div class="love-formation">
+        <div class="love-row">
+          <img src="https://github.com/fixx12/1/raw/6e0975cb72d478f7a0fdea9e48aef576a31243c5/IMG_20250810_000939.jpg" class="love-photo">
+          <img src="https://github.com/fixx12/2/raw/8bab7580a896e396f0464b81d14cd3f1bc4d46d8/IMG_20250810_000732.jpg" class="love-photo">
+        </div>
+        <div class="love-row">
+          <img src="https://github.com/fixx12/3/raw/ff44a0bbd8e3342bdc23fc1ad84129abf59f3395/IMG_20250810_000625.jpg" class="love-photo">
+          <img src="https://github.com/fixx12/4/raw/9eb89c4043c3b4e560e0f4651b3f9d4029786774/IMG_20250810_000540.jpg" class="love-photo">
+          <img src="https://github.com/fixx12/5/raw/843f01b3bac20e5b4cf0cce1c3d5407c1682fde1/IMG_20250810_000451.jpg" class="love-photo">
+        </div>
+        <div class="love-row">
+          <img src="https://github.com/fixx12/6/raw/f6f0f66f0293427dae9627cd24da2b56ea1a313e/IMG_20250810_000323.jpg" class="love-photo">
+          <img src="https://github.com/fixx12/1/raw/6e0975cb72d478f7a0fdea9e48aef576a31243c5/IMG_20250810_000939.jpg" class="love-photo">
+        </div>
+      </div>
+
+      <!-- Foto Utama -->
+      <div class="photo-frame">
+        <img src="https://i.imgur.com/03wkk90.jpeg" alt="Foto Laura" class="photo" />
+      </div>
+
+      <h1 class="welcome-title">Selamat datang sayang 🫶🏻</h1>
+      <div class="text-box">
+        <span id="typed-text" class="typing-text"></span>
+      </div>
+      <a href="flower.html" class="btn">
+        🌸 <span>Buka Surprise</span> 💌
+      </a>
+    </div>
+  </div>
+
+    <audio id="bgmusic" src="https://github.com/fixx12/.r/raw/d7a7f21e8d5e878196cc8ecd7f0255887d1ec4b0/tiktokio.com_EQdyFmMNR99EzAL0tlPy.mp3.m4a"></audio>
+
+  <script>
+    const lyricsLines = [
+      "bersandar padaku",
+      "taruh di bahumu",
+      "relakan semua",
+      "bebas semaumu",
+      "percayalah ini sayang",
+      "terlewatkan ku",
+      "sampaikan dalam",
+      "nyanyian bergema",
+      "sampai selamanya...",
+      "",
+      "",
+      "",
+      "dunia pasti ada",
+      "akhirnya bintang-",
+      "bintang pun ada umur",
+      "nyaa",
+      "🫶🏻"
+    ];
+
+    let currentLineIndex = 0;
+    let lyricsInterval;
+
+    function startBeatSyncLyrics() {
+      const lyricsContainer = document.getElementById("lyricsContainer");
+      
+      // Create all lyric lines first
+      lyricsLines.forEach((line, index) => {
+        const lineDiv = document.createElement("div");
+        lineDiv.className = "lyric-line";
+        lineDiv.textContent = line;
+        lineDiv.id = `lyric-${index}`;
+        lyricsContainer.appendChild(lineDiv);
+      });
+
+      // Start beat sync animation with dynamic timing
+      function nextLine() {
+        // Remove previous active states
+        const prevLine = document.getElementById(`lyric-${currentLineIndex - 1}`);
+        if (prevLine) {
+          prevLine.classList.remove("active", "current");
+        }
+
+        // Activate current line
+        const currentLine = document.getElementById(`lyric-${currentLineIndex}`);
+        if (currentLine) {
+          currentLine.classList.add("active", "current");
+        }
+
+        currentLineIndex++;
+
+        // Dynamic timing based on line position
+        let nextDelay;
+        if (currentLineIndex <= 10) {
+          // Semua bagian sampai "sampai selamanya..." dengan timing sama
+          nextDelay = 2800;
+        } else if (currentLineIndex === 11) {
+          // Jeda 15 detik setelah "sampai selamanya..." sebelum lanjut ke "dunia pasti ada"
+          nextDelay = 15000; // 15 detik jeda
+        } else {
+          // Bagian "dunia pasti ada" dst dengan timing sama seperti atas
+          nextDelay = 2800;
+        }
+
+        // Loop back to start when finished
+        if (currentLineIndex >= lyricsLines.length) {
+          setTimeout(() => {
+            currentLineIndex = 0;
+            // Reset all lines
+            lyricsLines.forEach((_, index) => {
+              const line = document.getElementById(`lyric-${index}`);
+              if (line) {
+                line.classList.remove("active", "current");
+              }
+            });
+            nextLine(); // Start again
+          }, nextDelay);
+        } else {
+          setTimeout(nextLine, nextDelay);
+        }
+      }
+
+      // Start the first line
+      nextLine();
+    }
+
+    function startSurprise() {
+      document.getElementById("intro").style.display = "none";
+      document.getElementById("main").style.display = "flex";
+      
+      // Play musik
+      const music = document.getElementById("bgmusic");
+      music.play();
+      
+      // Mulai animasi typing untuk message utama
+      startTyping();
+      
+      // Mulai beat sync lyrics setelah delay
+      setTimeout(() => {
+        startBeatSyncLyrics();
+      }, 1500); // Kurangi delay jadi 1.5 detik
+    }
+    
+    function startTyping() {
+      const text = `sayang, aku tau aku belum selalu jadi yang terbaik buat sayang kadang terlalu cuek kadang nggak peka tapi dari semua hal yang bikin sayang kesel satu hal yang nggak berubah aku nggak pernah main-main sama perasaan aku ke sayang maaf ya kalau sikapku bikin sayang ngerasa ilfil cara aku ngemis-ngemis soal waktu ke sayang, yang selalu mau didenger dan brisiknya aku Intinya semua hal buruk yang belum bisa aku rubah aku minta maaf banget ☹️ aku cuma pengen kita tetap bareng-bareng tumbuh walau kadang nggak sempurna Aku nyaman banget kalau deket sayang kayak pulang ke tempat yang tenang stay healthy my love my beauty laura 🤍`;
+      const el = document.getElementById("typed-text");
+      let i = 0;
+      const speed = 30;
+      function typeWriter() {
+        if (i < text.length) {
+          el.innerHTML = text.substring(0, i+1);
+          i++;
+          setTimeout(typeWriter, speed);
+        } else {
+          el.classList.remove("typing-text");
+        }
+      }
+      typeWriter();
+    }
+  </script>
+</body>
+</html>
